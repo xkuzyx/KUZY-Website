@@ -1,0 +1,35 @@
+/* MOTION (CSS side) - see src/app/motion.js for the JavaScript half (reveal / pop / slide springs). */
+
+/* Phone background (src/components/MobileBackdrop.jsx): themed gradient + two slowly drifting glows + star artwork. */
+.kz-mbg__base { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, var(--kz-cosmos-core) 0%, var(--kz-cosmos-mid) 38%, var(--kz-bg-deep) 68%, var(--color-black, #000) 100%); }
+.kz-mbg__glow { position: absolute; width: 120vw; height: 120vw; border-radius: 50%; will-change: transform; opacity: var(--kz-cosmos-opacity); transform: translate3d(0,0,0); }
+.kz-mbg__glow--a { left: -45vw; top: -22vw; background: radial-gradient(circle, color-mix(in srgb, var(--kz-tint) calc(8% * var(--kz-tint-strength)), transparent) 0%, transparent 62%); animation: kz-drift-a 24s ease-in-out infinite alternate; }
+.kz-mbg__glow--b { right: -55vw; bottom: -12vw; background: radial-gradient(circle, color-mix(in srgb, var(--kz-tint) calc(6% * var(--kz-tint-strength)), transparent) 0%, transparent 62%); animation: kz-drift-b 30s ease-in-out infinite alternate; }
+.kz-mbg__art { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; mix-blend-mode: screen; opacity: .9; }
+@keyframes kz-drift-a { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(16vw, 14vw, 0) scale(1.14); } }
+@keyframes kz-drift-b { from { transform: translate3d(0,0,0) scale(1.06); } to { transform: translate3d(-18vw, -12vw, 0) scale(.94); } }
+
+/* Smoothness on phones.
+   The old rules forced `will-change:auto` + `backface-visibility:visible` on every reveal, which stopped the browser
+   from promoting animated cards to their own layer (= choppy slides). Layers are now requested by motion.js only while
+   an element is animating, and released afterwards. */
+.mobile-reveal, .mobile-video-card, .mobile-nav-panel { transform-style: flat; -webkit-transform-style: flat; }
+/* Large live blurs behind many moving cards are the #1 cause of dropped frames on phones. The page behind the cards is
+   a calm dark gradient, so the blur is invisible there - drop it for cards (the header and menus keep theirs). */
+@media (max-width: 767px), (pointer: coarse) {
+  main .backdrop-blur-2xl, main .backdrop-blur-xl, main .backdrop-blur-lg, main .backdrop-blur-md { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+
+/* Accessibility: reduced motion (OS setting; switch off in site.config.js -> motion.respectReducedMotion) */
+[data-motion="reduced"] *, [data-motion="reduced"] *::before, [data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+
+/* On phones the animated MobileBackdrop is the page background, so solid section panels must not cover it (no seams). */
+@media (max-width: 767px), (pointer: coarse) {
+  section.bg-\[\#020508\], footer.bg-\[\#020508\] { background-color: transparent; }
+}
+
+/* Mobile input responsiveness and compositor hints for frequently animated header controls. */
+.kz-menu-toggle { touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; will-change: transform; }
+.kz-menu-toggle > span, .kz-menu-toggle > span > span { transform: translateZ(0); }
+@media (pointer: coarse) { .kz-menu-toggle { min-width: 48px; min-height: 48px; } }

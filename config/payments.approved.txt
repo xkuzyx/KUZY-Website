@@ -1,0 +1,4 @@
+# Fingerprint of payment-related config. Update with: npm run payments:approve
+341f6f60907b3c7d0ee37ddd9c6aceb77a29a4d3225ec484605a782e19f23011  config/payments.config.js
+f1e84c0f2e4c9fd04f35a75ffa2e8bfb62f596ffa5818699bfc0d87f74178c3c  config/products.config.js
+391f6b563b13ebf0c690752fd2db85d12de0660eb60038f5b7d31d120a7fa0f8  config/allowlist.config.js

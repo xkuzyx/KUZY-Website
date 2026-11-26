@@ -1,0 +1,2 @@
+Sample placeholder download.
+Replace downloads/sample-preset.zip reference in config/resources.config.js with your real file.

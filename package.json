@@ -1,0 +1,26 @@
+{
+  "name": "kuzyfx-site",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Modular, configurable site. Config edits need no build; code edits need `npm run build`.",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node build.mjs",
+    "validate": "node scripts/validate.mjs",
+    "payments:approve": "node scripts/validate.mjs --approve-payments",
+    "test:dist": "node tests/dist.test.mjs",
+    "test:browser": "node tests/features.cjs",
+    "watch": "node build.mjs --watch",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "test": "node --test tests/config.test.mjs tests/logic.test.mjs tests/core.test.mjs tests/spam.test.mjs tests/validate.test.mjs tests/headers.test.mjs tests/function.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

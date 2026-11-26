@@ -1,0 +1,68 @@
+/* THEME ENGINE (CSS side).
+   The compiled UI is built on Tailwind v4, which reads --color-white / --color-black everywhere (text, borders and every
+   "white/NN" tint). The theme engine (src/app/useTheme.js) sets these variables on <html>, so changing a theme re-tints
+   the interface. Everything that used to be a hard-coded gray (cards, section backgrounds, body, buttons, scrollbar ...)
+   is mapped to the same variables below, so EVERY section follows the theme - not only the top of the page. */
+:root {
+  --kz-bg-deep: #050505; --kz-accent: #65f6d1; --kz-accent-2: #ff6b4a;
+  --kz-glow: rgba(255,255,255,0); --kz-tint: #ffffff; --kz-tint-strength: 1; --kz-cosmos-opacity: 1; --kz-motion: 1;
+
+  /* derived surfaces (recomputed automatically whenever the theme variables change) */
+  --kz-cosmos-core: color-mix(in srgb, var(--kz-tint) calc(7% * var(--kz-tint-strength)), var(--kz-bg-deep));
+  --kz-cosmos-mid:  color-mix(in srgb, var(--kz-tint) calc(2.5% * var(--kz-tint-strength)), var(--kz-bg-deep));
+
+  /* the compiled stylesheet's own palette (cards, text, borders) -> theme */
+  --v-bg: var(--color-black, #000);
+  --v-text: var(--color-white, #fff);
+  --v-muted: color-mix(in srgb, var(--color-white, #fff) 62%, transparent);
+  --v-subtle: color-mix(in srgb, var(--color-white, #fff) 42%, transparent);
+  --v-border: color-mix(in srgb, var(--color-white, #fff) 10%, transparent);
+  --v-panel-a: color-mix(in srgb, var(--kz-tint) calc(8% * var(--kz-tint-strength)), var(--kz-bg-deep));
+  --v-panel-b: color-mix(in srgb, var(--kz-tint) calc(2% * var(--kz-tint-strength)), var(--color-black, #000));
+  --v-panel-c: color-mix(in srgb, var(--kz-tint) calc(5% * var(--kz-tint-strength)), var(--kz-bg-deep));
+  --v-teal: var(--kz-accent); --v-orange: var(--kz-accent-2);
+}
+html { background: var(--color-black, #000); }
+html body {
+  background:
+    radial-gradient(circle at top, color-mix(in srgb, var(--kz-tint) calc(7% * var(--kz-tint-strength)), transparent), transparent 26%),
+    radial-gradient(circle at 82% 12%, color-mix(in srgb, var(--kz-accent-2) calc(4% * var(--kz-tint-strength)), transparent), transparent 24%),
+    var(--v-bg);
+  margin: 0;
+}
+/* Only when a theme sets fontFamily (useTheme adds data-custom-font): */
+html[data-custom-font] body { font-family: var(--kz-font-family); }
+
+/* Solid section panels and gradient accents that were hard-coded in the compiled CSS: */
+.bg-\[\#020508\] { background-color: var(--kz-bg-deep); }
+.bg-\[\#111\] { background-color: color-mix(in srgb, var(--color-white, #fff) 7%, var(--color-black, #000)); }
+.from-\[\#65f6d1\] { --tw-gradient-from: var(--kz-accent); }
+.to-\[\#ff6b4a\] { --tw-gradient-to: var(--kz-accent-2); }
+
+/* Cards, soft panels and buttons from the compiled stylesheet */
+.panel-card { box-shadow: inset 0 1px color-mix(in srgb, var(--color-white, #fff) 4%, transparent), 0 18px 44px rgba(0,0,0,.32); }
+.panel-card-soft { background: color-mix(in srgb, var(--color-white, #fff) 3%, transparent); border-color: color-mix(in srgb, var(--color-white, #fff) 8%, transparent); }
+.cta-primary { color: var(--color-black, #000); background: var(--color-white, #fff); border-color: color-mix(in srgb, var(--color-white, #fff) 92%, transparent); box-shadow: 0 10px 30px color-mix(in srgb, var(--kz-accent) 22%, transparent); }
+.cta-primary:hover { background: color-mix(in srgb, var(--color-white, #fff) 94%, transparent); }
+.cta-secondary { color: var(--color-white, #fff); background: color-mix(in srgb, var(--color-white, #fff) 4%, transparent); border-color: color-mix(in srgb, var(--color-white, #fff) 14%, transparent); }
+.cta-secondary:hover { background: color-mix(in srgb, var(--color-white, #fff) 8%, transparent); }
+::selection { color: var(--color-white, #fff); background: color-mix(in srgb, var(--kz-accent) 38%, transparent); }
+input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--color-white, #fff) 40%, transparent); }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--kz-accent) 38%, transparent); }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--kz-accent) 62%, transparent); }
+
+/* Shades / glows that used to be arbitrary hard-coded gradients in the markup */
+.kz-video-shade { background: linear-gradient(180deg, color-mix(in srgb, var(--kz-bg-deep) 18%, transparent) 0%, color-mix(in srgb, var(--kz-bg-deep) 5%, transparent) 30%, color-mix(in srgb, var(--kz-bg-deep) 48%, transparent) 100%); }
+.kz-card-sheen { background: linear-gradient(180deg, color-mix(in srgb, var(--color-white, #fff) 4%, transparent) 0%, transparent 22%, rgba(0,0,0,.14) 100%); }
+.kz-card-glow { background: radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--kz-tint) calc(8% * var(--kz-tint-strength)), transparent), transparent 24%); }
+.kz-vignette { background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,.18) 60%, rgba(0,0,0,.5) 100%); }
+
+/* Animated space background: strength + colored glow */
+.kz-cosmos { opacity: var(--kz-cosmos-opacity); }
+.kz-cosmos::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, var(--kz-glow), transparent 65%); pointer-events: none; }
+
+/* Switching theme: colors cross-fade instead of snapping (class is added for ~0.7s by useTheme) */
+html.kz-theme-switching, html.kz-theme-switching *, html.kz-theme-switching *::before, html.kz-theme-switching *::after {
+  transition: background-color .55s ease, border-color .55s ease, color .55s ease, fill .55s ease, stroke .55s ease, box-shadow .55s ease, opacity .4s ease !important;
+}
+:focus-visible { outline: 2px solid var(--kz-accent); outline-offset: 2px; }

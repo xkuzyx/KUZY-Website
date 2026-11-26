@@ -1,0 +1,8 @@
+KUZYFX SFX PACK LOCATION
+
+The patched resources configuration expects the downloadable archive at:
+Free-SFX/SFX-Kuzy.zip
+
+Add your SFX pack manually using that exact filename and folder path.
+Do not put the ZIP inside another nested folder.
+After adding it, rebuild the site with `npm install` and `npm run build` before deploying the generated `dist/` folder to Netlify.

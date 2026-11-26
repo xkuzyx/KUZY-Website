@@ -1,0 +1,30 @@
+# Runs on every push / pull request: install, unit tests, validate config, build, audit, browser tests.
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install (uses package-lock.json when present; commit it after running `npm install` once)
+        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Unit tests
+        run: npm test
+      - name: Validate config + build (fails on bad links, missing files, tampered payment settings)
+        run: npm run build
+      - name: Built site checks
+        run: npm run test:dist
+      - name: Dependency audit (production dependencies)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Browser tests
+        run: |
+          npx --yes playwright@1.49.0 install --with-deps chromium
+          npm i --no-save playwright@1.49.0
+          npm run test:browser
