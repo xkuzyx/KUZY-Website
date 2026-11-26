@@ -15,7 +15,7 @@
     "test": "node --test tests/config.test.mjs tests/logic.test.mjs tests/core.test.mjs tests/spam.test.mjs tests/validate.test.mjs tests/headers.test.mjs tests/function.test.mjs"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.28.2"
   },
   "engines": {
     "node": ">=18"
