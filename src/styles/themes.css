@@ -58,7 +58,7 @@ input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--colo
 .kz-vignette { background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,.18) 60%, rgba(0,0,0,.5) 100%); }
 
 /* Animated space background: strength + colored glow */
-.kz-cosmos { opacity: var(--kz-cosmos-opacity); }
+.kz-cosmos { opacity: var(--kz-cosmos-opacity); contain: layout paint style; }   /* contain: the background can never trigger layout/paint work in the cards above it */
 .kz-cosmos::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, var(--kz-glow), transparent 65%); pointer-events: none; }
 
 /* Switching theme: colors cross-fade instead of snapping (class is added for ~0.7s by useTheme) */

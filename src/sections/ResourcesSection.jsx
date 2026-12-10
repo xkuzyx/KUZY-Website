@@ -5,7 +5,7 @@ import { H, ft } from "../vendor/vendor.js";
 import { useLanguage } from "../app/i18n.js";
 import { SectionShell } from "./SectionShell.jsx";
 import { useAds, withInlineAds, InlineAdCard } from "../components/AdvertisementSlot.jsx";
-import { normalizeSources } from "../core/sources.mjs";
+import { normalizeSources, normalizeTutorial } from "../core/sources.mjs";
 import { getConfig } from "../app/runtimeConfig.js";
 import { ChooserSheet, ChooserRow } from "../components/ChooserSheet.jsx";
 import { debug } from "../utils/debug.js";
@@ -47,6 +47,8 @@ function ResourceCard({ item, section }) {
   const { t } = useLanguage();
   const { norm, infos, checking, usable } = useSources(item);
   const [open, setOpen] = H.useState(false);
+  const tut = H.useMemo(() => normalizeTutorial(item, getConfig("allowlist"), getConfig("tutorialButton")), [item]);
+  H.useEffect(() => { if (tut.issue) debug.add("warn", `resource:${item.id}`, tut.issue); }, [tut]);
   const first = usable[0], info = (first && infos[first.id]) || { state: "none", bytes: 0, format: "" };
   const [thumbFailed, setThumbFailed] = H.useState(false);
   const off = (label, title) => h("span", { className: "kz-btn kz-btn--disabled", "aria-disabled": true, title }, label);
@@ -63,6 +65,11 @@ function ResourceCard({ item, section }) {
       norm.settings.instructions ? h("p", { className: "kz-sheet__instructions", key: "instr" }, norm.settings.instructions) : null,
       usable.map((x) => h(ChooserRow, { key: x.id, type: x.type, label: x.label, note: x.note, href: x.href, local: x.local,
         meta: x.local ? (formatBytes((infos[x.id] || {}).bytes) || extOf(x.href)) : "", onNavigate: () => setTimeout(() => setOpen(false), 150) }))));
+  // Tutorial button (YouTube) next to Download: only rendered when the card has a valid link.
+  const tutLabel = tut.label || t.tutorial || "Tutorial";
+  const tutIcon = h("svg", { viewBox: "0 0 24 24", width: 16, height: 16, fill: "currentColor", "aria-hidden": "true", focusable: "false" }, h("path", { d: "M8 5v14l11-7z" }));
+  const tutorial = tut.state !== "ready" ? null
+    : h("a", { className: "kz-btn-tut", href: tut.href, target: "_blank", rel: "noopener noreferrer", "aria-label": `${tutLabel}: ${item.title} (YouTube, opens in a new tab)` }, tutIcon, tutLabel);
   // type chip (accent) + detected format + detected size; no duplicates, nothing fake
   const fmt = item.format || info.format || extOf(first && first.href);
   const size = item.size || formatBytes(info.bytes);
@@ -78,7 +85,7 @@ function ResourceCard({ item, section }) {
       h("h3", { className: "kz-card__title" }, item.title),
       item.description ? h("p", { className: "kz-card__desc" }, item.description) : null,
       item.tags && item.tags.length ? h("div", { className: "kz-tags" }, item.tags.map((tg) => h("span", { key: tg }, `#${tg}`))) : null,
-      h("div", { className: "kz-card__actions" }, action)));
+      h("div", { className: "kz-card__actions" }, action, tutorial)));
 }
 
 export function ResourcesSection({ section, runtime }) {

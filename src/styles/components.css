@@ -44,7 +44,7 @@
 .kz-card__body { display: flex; flex: 1; flex-direction: column; gap: .6rem; padding: 1.1rem 1.2rem 1.25rem; }
 .kz-card__title { font-size: 1.15rem; color: var(--color-white); }
 .kz-card__desc { font-size: .92rem; color: color-mix(in oklab, var(--color-white) 62%, transparent); }
-.kz-card__actions { margin-top: auto; padding-top: .4rem; display: flex; }
+.kz-card__actions { margin-top: auto; padding-top: .4rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .kz-card__actions--split { justify-content: space-between; align-items: center; }
 .kz-chips, .kz-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
 .kz-chip { font: 600 .68rem/1 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; padding: .32rem .6rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--kz-accent) 24%, transparent); background: color-mix(in srgb, var(--kz-accent) 6%, rgba(0,0,0,.4)); color: color-mix(in srgb, var(--kz-accent) 40%, #fff); }
@@ -59,6 +59,11 @@
 html[data-theme="Original dark"] .kz-card .kz-btn:not(.kz-btn--disabled) { color: #f5f5f5; background: linear-gradient(135deg, #242424 0%, #383838 48%, #171717 100%); border: 1px solid rgba(255,255,255,.20); box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 5px 16px rgba(0,0,0,.24); transition: background .22s ease, border-color .22s ease, box-shadow .22s ease, transform .16s ease; }
 html[data-theme="Original dark"] .kz-card .kz-btn:not(.kz-btn--disabled):hover { filter: none; background: linear-gradient(135deg, #333 0%, #454545 48%, #202020 100%); border-color: rgba(255,255,255,.34); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 7px 20px rgba(0,0,0,.32); }
 html[data-theme="Original dark"] .kz-card .kz-btn:not(.kz-btn--disabled):active { transform: translateY(1px) scale(.985); }
+/* Tutorial button (secondary, outlined) next to the primary Download button on resource cards */
+.kz-btn-tut { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .55rem 1.1rem; border-radius: 999px; font-size: .9rem; font-weight: 600; text-decoration: none; color: color-mix(in srgb, var(--color-white) 90%, transparent); background: transparent; border: 1px solid color-mix(in srgb, var(--color-white) 26%, transparent); cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+.kz-btn-tut:hover { background: color-mix(in srgb, var(--color-white) 10%, transparent); border-color: color-mix(in srgb, var(--color-white) 42%, transparent); color: var(--color-white); }
+.kz-btn-tut:focus-visible { outline: 2px solid var(--kz-accent); outline-offset: 2px; }
+.kz-btn-tut--disabled, .kz-btn-tut--disabled:hover { background: color-mix(in oklab, var(--color-white) 5%, transparent); border-color: color-mix(in oklab, var(--color-white) 12%, transparent); color: color-mix(in oklab, var(--color-white) 40%, transparent); cursor: not-allowed; }
 .kz-btn--lg { padding: .8rem 1.6rem; font-size: 1rem; }
 .kz-btn--disabled { background: color-mix(in oklab, var(--color-white) 10%, transparent); color: color-mix(in oklab, var(--color-white) 45%, transparent); cursor: not-allowed; filter: none; }
 .kz-prose { max-width: 48rem; margin: 0 auto 2rem; color: color-mix(in oklab, var(--color-white) 74%, transparent); line-height: 1.7; display: grid; gap: 1rem; }
@@ -107,9 +112,9 @@ html[data-theme="Original dark"] .kz-card .kz-btn:not(.kz-btn--disabled):active 
 
 /* ---- chooser sheet (download sources / checkout options): bottom sheet on phones, popover on desktop ---- */
 html.kz-sheet-open { scrollbar-gutter: stable; }
-.kz-sheet-root { position: fixed; inset: 0; z-index: 9990; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: kz-fade .18s ease-out both; }
+.kz-sheet-root { position: fixed; inset: 0; z-index: 9990; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: kz-fade .36s var(--kz-ease) both; }
 .kz-sheet { width: 100%; max-height: min(86vh, 40rem); overflow: auto; overscroll-behavior: contain; outline: none; padding: .5rem 1rem calc(1.1rem + env(safe-area-inset-bottom)); border: 1px solid color-mix(in oklab, var(--color-white) 14%, transparent); border-bottom: 0; border-radius: 26px 26px 0 0; color: var(--color-white);
-  background: color-mix(in oklab, var(--kz-bg-deep) 90%, var(--color-white) 5%); box-shadow: 0 -20px 60px rgba(0,0,0,.5); animation: kz-rise .26s cubic-bezier(.2,.8,.2,1) both; }
+  background: color-mix(in oklab, var(--kz-bg-deep) 90%, var(--color-white) 5%); box-shadow: 0 -20px 60px rgba(0,0,0,.5); animation: kz-rise .52s var(--kz-ease) both; }
 .kz-sheet__grab { width: 42px; height: 4px; border-radius: 4px; margin: .25rem auto .7rem; background: color-mix(in oklab, var(--color-white) 25%, transparent); }
 .kz-sheet__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .9rem; }
 .kz-sheet__title { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
@@ -139,14 +144,34 @@ html.kz-sheet-open { scrollbar-gutter: stable; }
 .kz-pay__note { font-size: .82rem; line-height: 1.5; opacity: .66; }
 .kz-pay__proof { display: flex; flex-wrap: wrap; gap: .5rem; }
 @keyframes kz-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes kz-rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes kz-rise { from { transform: translateY(100%); } to { transform: none; opacity: 1; } }
 @media (min-width: 768px) and (pointer: fine) {
   .kz-sheet-root { align-items: center; padding: 1.5rem; }
-  .kz-sheet { width: min(30rem, 100%); max-height: min(92vh, 46rem); border-bottom: 1px solid color-mix(in oklab, var(--color-white) 14%, transparent); border-radius: 26px; padding-bottom: 1.2rem; box-shadow: 0 30px 80px rgba(0,0,0,.55); animation-name: kz-pop; }
+  .kz-sheet { width: min(30rem, 100%); max-height: min(92vh, 46rem); border-bottom: 1px solid color-mix(in oklab, var(--color-white) 14%, transparent); border-radius: 26px; padding-bottom: 1.2rem; box-shadow: 0 30px 80px rgba(0,0,0,.55); animation: kz-pop .46s var(--kz-spring) both; }
   .kz-sheet__grab { display: none; }
 }
-@keyframes kz-pop { from { transform: translateY(10px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes kz-pop { from { transform: translateY(14px) scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .kz-sheet-root, .kz-sheet { animation: none; } .kz-sheet__row { transition: none; } }
 
 .kz-sheet__instructions { white-space: pre-line; font-size: .86rem; line-height: 1.55; padding: .75rem .9rem; border-radius: 16px; color: color-mix(in oklab, var(--color-white) 82%, transparent);
   background: color-mix(in srgb, var(--kz-accent) 8%, transparent); border: 1px solid color-mix(in srgb, var(--kz-accent) 28%, transparent); }
+
+/* ---- Apple-style motion: fast start, long soft landing ---- */
+:root { --kz-ease: cubic-bezier(.32,.72,0,1); --kz-spring: cubic-bezier(.34,1.28,.64,1); }
+.kz-sheet-root[data-state="closing"] { pointer-events: none; animation: kz-fade-out .3s var(--kz-ease) both; }
+.kz-sheet-root[data-state="closing"] .kz-sheet { animation: kz-drop .3s var(--kz-ease) both; }
+@keyframes kz-fade-out { to { opacity: 0; } }
+@keyframes kz-drop { to { transform: translateY(100%); } }
+@media (min-width: 768px) and (pointer: fine) {
+  .kz-sheet-root[data-state="closing"] .kz-sheet { animation: kz-shrink .24s var(--kz-ease) both; }
+}
+@keyframes kz-shrink { to { transform: translateY(8px) scale(.95); opacity: 0; } }
+html:not(.kz-theme-switching) .kz-card { transition: transform .5s var(--kz-ease), border-color .35s var(--kz-ease), box-shadow .5s var(--kz-ease); }
+@media (hover: hover) { .kz-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.32); } }
+html:not(.kz-theme-switching) :is(.kz-btn, .kz-btn-tut, .kz-filter, .kz-sheet__row, .kz-sheet__close) {
+  transition: transform .4s var(--kz-spring), background-color .25s ease, border-color .25s ease, color .25s ease, filter .25s ease; }
+:is(.kz-btn:not(.kz-btn--disabled), .kz-btn-tut, .kz-filter, .kz-sheet__row, .kz-sheet__close):active { transform: scale(.96); transition-duration: .1s; }
+@media (prefers-reduced-motion: reduce) {
+  .kz-sheet-root, .kz-sheet-root .kz-sheet { animation-duration: .001ms !important; }
+  .kz-card, .kz-card:hover { transition: none; transform: none; }
+}

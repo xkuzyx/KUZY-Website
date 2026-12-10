@@ -116,14 +116,14 @@ export function Header({ items, site, themeSwitcher }) {
       h(ft.span, { className: "absolute left-0 top-[8px] h-[1.5px] w-[18px] rounded-full bg-current", animate: { opacity: menuOpen ? 0 : 1, scaleX: menuOpen ? 0.65 : 1 }, transition: { duration: 0.20, ease: EASE } }),
       bar(menuOpen ? -6 : 0, menuOpen ? -45 : 0, 14)));
   const panel = menuOpen && [
-    h(ft.button, { key: "scrim", type: "button", "aria-label": "Close navigation menu", initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.18, ease: EASE }, className: "fixed inset-0 z-40 bg-black/22 lg:hidden", onClick: () => setMenuOpen(false) }),
-    h(ft.div, { key: "panel", initial: { opacity: 0, y: -10, scale: 0.92 }, animate: { opacity: 1, y: 0, scale: 1 }, exit: { opacity: 0, y: -8, scale: 0.96 }, transition: { type: "spring", duration: 0.32, bounce: 0.08 },
+    h(ft.button, { key: "scrim", type: "button", "aria-label": "Close navigation menu", initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.3, ease: EASE }, className: "fixed inset-0 z-40 bg-black/22 lg:hidden", onClick: () => setMenuOpen(false) }),
+    h(ft.div, { key: "panel", initial: { opacity: 0, y: -10, scale: 0.92 }, animate: { opacity: 1, y: 0, scale: 1 }, exit: { opacity: 0, y: -8, scale: 0.96 }, transition: { type: "spring", duration: 0.48, bounce: 0.18 },
       className: "mobile-nav-panel fixed right-3 top-[68px] z-50 w-[min(16rem,calc(100vw-1.5rem))] origin-top-right overflow-hidden rounded-[26px] border border-white/10 bg-black/84 p-2.5 shadow-[0_26px_56px_rgba(0,0,0,0.46)] backdrop-blur-2xl lg:hidden" },
       h("div", { className: "pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" }),
       h("div", { className: "mb-2 px-2 pt-1 text-[0.68rem] font-medium uppercase tracking-[0.18em] text-white/34" }, "Navigation"),
       h("div", { className: "flex flex-col gap-1.5" }, items.map((it, i) => h(ft.a, { key: it.id, href: hrefFor(it), onClick: goTo(it), ...linkAttrs(it),
         className: `group flex items-center justify-between rounded-[18px] px-4 py-3 text-[15px] transition-colors ${activeId === it.id ? "bg-white/[0.09] text-white" : "text-white/72 hover:bg-white/[0.05] hover:text-white"}`,
-        initial: { opacity: 0, x: 14 }, animate: { opacity: 1, x: 0 }, exit: { opacity: 0, x: 8 }, transition: { type: "spring", duration: 0.28, bounce: 0.06, delay: 0.025 + i * 0.025 } },
+        initial: { opacity: 0, x: 14 }, animate: { opacity: 1, x: 0 }, exit: { opacity: 0, x: 8 }, transition: { type: "spring", duration: 0.42, bounce: 0.1, delay: 0.025 + i * 0.025 } },
         h("span", null, label(it)), h("span", { className: `h-1.5 w-1.5 rounded-full transition-all duration-200 ${activeId === it.id ? "bg-white/90" : "bg-white/0 group-hover:bg-white/40"}` })))))
   ];
   return h(ft.header, { initial: { y: -72, opacity: 0 }, animate: { y: 0, opacity: 1 }, transition: { type: "spring", duration: 0.5, bounce: 0.08, opacity: { duration: 0.6 } }, className: "fixed inset-x-0 top-0 z-50" },

@@ -54,7 +54,7 @@ export function ThemeSwitcher({ themes, current, onChange }) {
     h(ft.span, { key: active.id, className: "kz-theme-code", initial: { opacity: 0, scale: 0.8, y: 3 }, animate: { opacity: 1, scale: 1, y: 0 }, transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] } }, active.short));
 
   const menu = open && h(ft.div, { key: "menu", role: "listbox", "aria-label": "Theme", initial: { opacity: 0, y: -8, scale: 0.92 }, animate: { opacity: 1, y: 0, scale: 1 }, exit: { opacity: 0, y: -6, scale: 0.96 },
-    transition: { type: "spring", duration: 0.46, bounce: 0.12 }, className: "kz-theme-menu" },
+    transition: { type: "spring", duration: 0.52, bounce: 0.18 }, className: "kz-theme-menu" },
     list.map((t, i) => h(ft.button, { key: t.id, type: "button", role: "option", "aria-selected": t.id === active.id, onClick: () => choose(t.id), "data-theme-option": t.id, style: glowVar(t.colors),
       initial: { opacity: 0, x: 10 }, animate: { opacity: 1, x: 0 }, transition: { type: "spring", duration: 0.42, bounce: 0.12, delay: 0.05 + i * 0.04 },
       className: `kz-theme-option ${t.id === active.id ? "is-active" : ""}` },

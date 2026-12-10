@@ -69,3 +69,24 @@ export function normalizeSources(item, allowCfg, chooserCfg) {
   }
   return { sources: out, issues, settings };
 }
+
+/**
+ * Tutorial button of one resource card (a YouTube link shown next to Download).
+ *   card:    tutorial: "https://youtu.be/xxxx"   or   tutorial: { enabled: true, url: "...", label: "Tutorial", hideWhenEmpty: false }
+ *   global:  window.SITE_CONFIG.tutorialButton = { enabled: true, label: "Tutorial", hideWhenEmpty: false }
+ * -> { state: "ready" | "soon" | "hidden", href, label, issue }
+ *   ready  = link works (button opens it in a new tab)      soon   = no (valid) link yet: button stays visible but disabled
+ *   hidden = no button at all (only when hideWhenEmpty is true, or tutorialButton.enabled is false)
+ * A mistyped / non-YouTube link never breaks the build: the button just stays disabled and `issue` explains why (debug panel + npm run validate warning).
+ */
+export function normalizeTutorial(item, allowCfg, globalCfg) {
+  const g = obj(globalCfg), raw = item && item.tutorial, c = typeof raw === "string" ? { url: raw } : obj(raw);
+  if (g.enabled === false) return { state: "hidden", href: "", label: "" };
+  const label = str(c.label, 40) || str(g.label, 40);
+  const none = { state: "hidden", href: "", label };   // no usable link = no button
+  const url = str(c.url, 500);
+  if (c.enabled === false || !url) return none;
+  const r = checkUrl(url, "tutorial", mergeAllow(allowCfg));
+  if (!r.ok) return { ...none, issue: `tutorial link hidden: ${r.reason}` };
+  return { state: "ready", href: r.href, label };
+}

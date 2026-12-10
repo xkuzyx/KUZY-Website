@@ -65,7 +65,7 @@ const sT = () => {
     let xt;
     e[42] !== si ? (xt = { ...E, boxShadow: si }, e[42] = si, e[43] = xt) : xt = e[43];
     let Ft;
-    e[44] !== u.name || e[45] !== i.yourName || e[46] !== Yt || e[47] !== xt ? (Ft = v.jsx("div", { children: v.jsx("input", { type: "text", name: "name", placeholder: i.yourName, value: u.name, onChange: Yt, onFocus: Me, onBlur: We, required: true, style: xt }) }), e[44] = u.name, e[45] = i.yourName, e[46] = Yt, e[47] = xt, e[48] = Ft) : Ft = e[48];
+    e[44] !== u.name || e[45] !== i.yourName || e[46] !== Yt || e[47] !== xt ? (Ft = v.jsx("div", { children: v.jsx("input", { type: "text", name: "name", id: "contact-name", autoComplete: "name", "aria-label": i.yourName, placeholder: i.yourName, value: u.name, onChange: Yt, onFocus: Me, onBlur: We, required: true, style: xt }) }), e[44] = u.name, e[45] = i.yourName, e[46] = Yt, e[47] = xt, e[48] = Ft) : Ft = e[48];
     let ne;
     e[49] !== u ? (ne = (yi) => h({ ...u, email: yi.target.value }), e[49] = u, e[50] = ne) : ne = e[50];
     let De, me;
@@ -74,7 +74,7 @@ const sT = () => {
     let an;
     e[53] !== qe ? (an = { ...E, boxShadow: qe }, e[53] = qe, e[54] = an) : an = e[54];
     let vn;
-    e[55] !== u.email || e[56] !== i.yourEmail || e[57] !== ne || e[58] !== an ? (vn = v.jsx("div", { children: v.jsx("input", { type: "email", name: "email", placeholder: i.yourEmail, value: u.email, onChange: ne, onFocus: De, onBlur: me, required: true, style: an }) }), e[55] = u.email, e[56] = i.yourEmail, e[57] = ne, e[58] = an, e[59] = vn) : vn = e[59];
+    e[55] !== u.email || e[56] !== i.yourEmail || e[57] !== ne || e[58] !== an ? (vn = v.jsx("div", { children: v.jsx("input", { type: "email", name: "email", id: "contact-email", autoComplete: "email", "aria-label": i.yourEmail, placeholder: i.yourEmail, value: u.email, onChange: ne, onFocus: De, onBlur: me, required: true, style: an }) }), e[55] = u.email, e[56] = i.yourEmail, e[57] = ne, e[58] = an, e[59] = vn) : vn = e[59];
     let Wt;
     e[60] !== u ? (Wt = (yi) => h({ ...u, message: yi.target.value }), e[60] = u, e[61] = Wt) : Wt = e[61];
     let pa, ya;
@@ -83,7 +83,7 @@ const sT = () => {
     let bn;
     e[64] !== Jn ? (bn = { ...E, resize: "none", boxShadow: Jn }, e[64] = Jn, e[65] = bn) : bn = e[65];
     let Li;
-    e[66] !== u.message || e[67] !== i.yourMessage || e[68] !== Wt || e[69] !== bn ? (Li = v.jsx("div", { children: v.jsx("textarea", { name: "message", placeholder: i.yourMessage, value: u.message, onChange: Wt, onFocus: pa, onBlur: ya, required: true, rows: 5, style: bn }) }), e[66] = u.message, e[67] = i.yourMessage, e[68] = Wt, e[69] = bn, e[70] = Li) : Li = e[70];
+    e[66] !== u.message || e[67] !== i.yourMessage || e[68] !== Wt || e[69] !== bn ? (Li = v.jsx("div", { children: v.jsx("textarea", { name: "message", id: "contact-message", autoComplete: "off", "aria-label": i.yourMessage, placeholder: i.yourMessage, value: u.message, onChange: Wt, onFocus: pa, onBlur: ya, required: true, rows: 5, style: bn }) }), e[66] = u.message, e[67] = i.yourMessage, e[68] = Wt, e[69] = bn, e[70] = Li) : Li = e[70];
     const ka = f === "sending";
     let mi;
     e[71] !== f || e[72] !== i.sendMessage ? (mi = f === "idle" && v.jsxs(v.Fragment, { children: [v.jsx(Hf, { style: { width: "16px", height: "16px" } }), i.sendMessage] }), e[71] = f, e[72] = i.sendMessage, e[73] = mi) : mi = e[73];
@@ -166,7 +166,7 @@ const sT = () => {
   let vt;
   e[169] !== at ? (vt = { ...E, boxShadow: at }, e[169] = at, e[170] = vt) : vt = e[170];
   let St;
-  e[171] !== u.name || e[172] !== i.yourName || e[173] !== it || e[174] !== vt ? (St = v.jsx("div", { children: v.jsx("input", { type: "text", name: "name", placeholder: i.yourName, value: u.name, onChange: it, onFocus: ot, onBlur: Z, required: true, style: vt }) }), e[171] = u.name, e[172] = i.yourName, e[173] = it, e[174] = vt, e[175] = St) : St = e[175];
+  e[171] !== u.name || e[172] !== i.yourName || e[173] !== it || e[174] !== vt ? (St = v.jsx("div", { children: v.jsx("input", { type: "text", name: "name", id: "contact-name", autoComplete: "name", "aria-label": i.yourName, placeholder: i.yourName, value: u.name, onChange: it, onFocus: ot, onBlur: Z, required: true, style: vt }) }), e[171] = u.name, e[172] = i.yourName, e[173] = it, e[174] = vt, e[175] = St) : St = e[175];
   let Et;
   e[176] !== u ? (Et = (Vt) => h({ ...u, email: Vt.target.value }), e[176] = u, e[177] = Et) : Et = e[177];
   let Ht, Ot;
@@ -175,7 +175,7 @@ const sT = () => {
   let Kt;
   e[180] !== ae ? (Kt = { ...E, boxShadow: ae }, e[180] = ae, e[181] = Kt) : Kt = e[181];
   let ee;
-  e[182] !== u.email || e[183] !== i.yourEmail || e[184] !== Et || e[185] !== Kt ? (ee = v.jsx("div", { children: v.jsx("input", { type: "email", name: "email", placeholder: i.yourEmail, value: u.email, onChange: Et, onFocus: Ht, onBlur: Ot, required: true, style: Kt }) }), e[182] = u.email, e[183] = i.yourEmail, e[184] = Et, e[185] = Kt, e[186] = ee) : ee = e[186];
+  e[182] !== u.email || e[183] !== i.yourEmail || e[184] !== Et || e[185] !== Kt ? (ee = v.jsx("div", { children: v.jsx("input", { type: "email", name: "email", id: "contact-email", autoComplete: "email", "aria-label": i.yourEmail, placeholder: i.yourEmail, value: u.email, onChange: Et, onFocus: Ht, onBlur: Ot, required: true, style: Kt }) }), e[182] = u.email, e[183] = i.yourEmail, e[184] = Et, e[185] = Kt, e[186] = ee) : ee = e[186];
   let Jt;
   e[187] !== u ? (Jt = (Vt) => h({ ...u, message: Vt.target.value }), e[187] = u, e[188] = Jt) : Jt = e[188];
   let Pt, kt;
@@ -184,7 +184,7 @@ const sT = () => {
   let jn;
   e[191] !== Gn ? (jn = { ...E, resize: "none", boxShadow: Gn }, e[191] = Gn, e[192] = jn) : jn = e[192];
   let Nn;
-  e[193] !== u.message || e[194] !== i.yourMessage || e[195] !== Jt || e[196] !== jn ? (Nn = v.jsx("div", { children: v.jsx("textarea", { name: "message", placeholder: i.yourMessage, value: u.message, onChange: Jt, onFocus: Pt, onBlur: kt, required: true, rows: 5, style: jn }) }), e[193] = u.message, e[194] = i.yourMessage, e[195] = Jt, e[196] = jn, e[197] = Nn) : Nn = e[197];
+  e[193] !== u.message || e[194] !== i.yourMessage || e[195] !== Jt || e[196] !== jn ? (Nn = v.jsx("div", { children: v.jsx("textarea", { name: "message", id: "contact-message", autoComplete: "off", "aria-label": i.yourMessage, placeholder: i.yourMessage, value: u.message, onChange: Jt, onFocus: Pt, onBlur: kt, required: true, rows: 5, style: jn }) }), e[193] = u.message, e[194] = i.yourMessage, e[195] = Jt, e[196] = jn, e[197] = Nn) : Nn = e[197];
   const re = f === "sending";
   let zn;
   e[198] !== s || e[199] !== f ? (zn = s ? void 0 : { scale: f === "sending" ? 1 : 1.01 }, e[198] = s, e[199] = f, e[200] = zn) : zn = e[200];

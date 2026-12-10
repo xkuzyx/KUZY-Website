@@ -8,6 +8,14 @@ const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"]
 
 export function ChooserSheet({ open, onClose, title, subtitle, children }) {
   const box = H.useRef(null), opener = H.useRef(null), titleId = H.useId();
+  // stay mounted briefly after closing so the exit animation can play
+  const [mounted, setMounted] = H.useState(open);
+  if (open && !mounted) setMounted(true);
+  H.useEffect(() => {
+    if (open || !mounted) return undefined;
+    const t = setTimeout(() => setMounted(false), 320);
+    return () => clearTimeout(t);
+  }, [open, mounted]);
   H.useEffect(() => {
     if (!open) return undefined;
     opener.current = document.activeElement;
@@ -29,9 +37,9 @@ export function ChooserSheet({ open, onClose, title, subtitle, children }) {
       if (opener.current && opener.current.focus) opener.current.focus();
     };
   }, [open]);
-  if (!open || typeof document === "undefined") return null;
+  if ((!open && !mounted) || typeof document === "undefined") return null;
   return portal(
-    h("div", { className: "kz-sheet-root", onMouseDown: (e) => { if (e.target === e.currentTarget) onClose(); } },
+    h("div", { className: "kz-sheet-root", "data-state": open ? "open" : "closing", onMouseDown: (e) => { if (e.target === e.currentTarget) onClose(); } },
       h("div", { className: "kz-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": titleId, ref: box, tabIndex: -1 },
         h("div", { className: "kz-sheet__grab", "aria-hidden": "true" }),
         h("div", { className: "kz-sheet__head" },

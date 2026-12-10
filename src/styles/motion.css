@@ -16,9 +16,9 @@
 .mobile-reveal, .mobile-video-card, .mobile-nav-panel { transform-style: flat; -webkit-transform-style: flat; }
 /* Large live blurs behind many moving cards are the #1 cause of dropped frames on phones. The page behind the cards is
    a calm dark gradient, so the blur is invisible there - drop it for cards (the header and menus keep theirs). */
-@media (max-width: 767px), (pointer: coarse) {
-  main .backdrop-blur-2xl, main .backdrop-blur-xl, main .backdrop-blur-lg, main .backdrop-blur-md { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-}
+/* Same reasoning on desktop: every card re-blurs the animated background behind it on every scroll frame, and the page behind
+   the cards is a calm dark gradient, so the blur is not visible. Dropped for cards on all devices. */
+main .backdrop-blur-2xl, main .backdrop-blur-xl, main .backdrop-blur-lg, main .backdrop-blur-md { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
 /* Accessibility: reduced motion (OS setting; switch off in site.config.js -> motion.respectReducedMotion) */
 [data-motion="reduced"] *, [data-motion="reduced"] *::before, [data-motion="reduced"] *::after {
@@ -33,3 +33,17 @@
 .kz-menu-toggle { touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; will-change: transform; }
 .kz-menu-toggle > span, .kz-menu-toggle > span > span { transform: translateZ(0); }
 @media (pointer: coarse) { .kz-menu-toggle { min-width: 48px; min-height: 48px; } }
+
+/* Seamless sections (desktop cosmos).
+   Every section paints its own cosmos: bright violet at its TOP edge, near-black at its BOTTOM edge. Stacked, the dark bottom of one
+   section met the bright top of the next = a hard horizontal line between sections. The cosmos now fades into the page colour
+   (#020508, the section background) at both ends, so neighbouring sections meet on the same colour and blend. */
+.kz-cosmos {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 240px, #000 calc(100% - 260px), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 240px, #000 calc(100% - 260px), transparent 100%);
+}
+/* the very first section has nothing above it: only its bottom edge fades */
+#promo .kz-cosmos, #hero .kz-cosmos {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), transparent 100%);
+}

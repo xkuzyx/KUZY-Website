@@ -10,6 +10,8 @@ export const defaultTranslations = {
     "heroRole": "Digital Architect & Creator",
     "newsBadge": "News",
     "openLink": "Open Link",
+    "tutorial": "Tutorial",
+    "tutorialSoon": "Tutorial coming soon",
     "footer": "© 2026 KUZY. All rights reserved",
     "name": "KUZY",
     "bioP1": "Kuzy is a digital creator and mobile editor focused on anime edits, visual design, and social media content. His work spans creative editing, music promotion, and visual storytelling, with an emphasis on precision, experimentation, and continuous improvement.",

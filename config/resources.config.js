@@ -41,6 +41,17 @@ window.SITE_CONFIG.downloadChooser = {
   types: { direct: true, telegram: true, drive: true, mirror: true }   // false hides that option type on EVERY card (e.g. telegram: false until your bot is ready)
 };
 
+/* TUTORIAL BUTTON  -  shown next to Download only when the card has a link.
+     tutorial: "https://youtu.be/xxxx"     (YouTube links only: youtube.com, youtu.be, youtube-nocookie.com)
+   * Link added  -> the button opens the video in a new tab.
+   * No link yet -> no button.
+   * Per card you can also write:  tutorial: { url: "...", label: "Watch tutorial" }
+   * Global switches are right below. */
+window.SITE_CONFIG.tutorialButton = {
+  enabled: true,          // false = no Tutorial button on any card
+  label: "Tutorial"      // button text ("" = built-in text)
+};
+
 window.SITE_CONFIG.resources = [
   {
     id: "bright-cc",
@@ -51,6 +62,7 @@ window.SITE_CONFIG.resources = [
     category: "CC Packs",
     tags: ["bright", "color correction", "alight motion", "amz", "xml"],
     thumbnail: "./Thumbnails/tmbBrightCC.webp",
+    tutorial: "https://youtu.be/8eTbTroG6eM",
     instructions: "1. Download the ZIP and extract it.\n2. Open the files in Alight Motion.\n3. Tweak the settings to match your clip.",
     downloads: {
       direct:   { enabled: true,  url: "./KUZY-CC/KUZY-CCB.zip", note: "Fastest. Downloads straight from this website." },
@@ -67,6 +79,7 @@ window.SITE_CONFIG.resources = [
     category: "CC Packs",
     tags: ["dark", "color correction", "alight motion", "amz", "xml"],
     thumbnail: "./Thumbnails/tmbDarkCC.webp",
+    tutorial: "",      // YouTube tutorial link (empty = no button)
     instructions: "1. Download the from the kuzyfxbot ZIP  and extract its files.\n2. Open the .xml file in Alight Motion.\n3. Tweak the settings to match your clip.",
     downloads: {
       direct:   { enabled: false,  url: "./KUZY-CC/Dark-CC-@Kuzyfx.zip", note: "Fastest. Downloads straight from this website." },
@@ -83,6 +96,7 @@ window.SITE_CONFIG.resources = [
     category: "SFX",
     tags: ["sound effects", "anime", "editing", "sfx"],
     thumbnail: "./Thumbnails/tmbSFX.webp",
+    tutorial: "",      // YouTube tutorial link (empty = no button)
     instructions: "Extract the ZIP and drag the sounds into your editor.",
     downloads: {
       direct:   { enabled: false,  url: "./Free-SFX/SFX-Kuzy.zip", note: "Fastest. Downloads straight from this website." },

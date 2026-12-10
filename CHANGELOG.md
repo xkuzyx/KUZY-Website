@@ -1,3 +1,27 @@
+## Back to the first clean reveal, but faster
+
+- **Phone special-casing removed** (early start, no layer hints): the original clean-reveal gate is back for desktop and phones.
+- **Faster:** cards reveal once 50% is on screen (30% of the screen for tall blocks; was 70% / 38%), cascade gap 0.05 s (max 0.25 s), image wait 0.5 s (was 0.9 s), and a card's images start loading + decoding the moment it mounts instead of when it reveals. Tune in `PRESETS` (src/app/motion.js). Seamless section joins on desktop are kept.
+
+## Phones: no cut-off cards
+
+- **Cards could show cut off with square corners on phones.** Reveals started too far below the screen (40%) and forced GPU-layer hints (`will-change` + `translateZ(0)`) on every tall card; a phone then repainted the card in tiles while scrolling. Now the lookahead is 15% and phones get no forced layer hints (desktop is unchanged). Tune `touchLookahead` in `PRESETS` (src/app/motion.js).
+
+## Seamless sections (desktop)
+
+- **No more hard lines between sections.** Each section paints its own cosmos (bright violet at its top, near-black at its bottom), so every join showed a horizontal edge. The cosmos now fades into the page colour at both ends (CSS mask, 240 px top / 260 px bottom; the first section fades only at the bottom). (src/styles/motion.css)
+
+## Clean scroll reveals (no half-drawn cards)
+
+- **Reveals now start through one gate instead of per-element `whileInView`.** An element waits until most of it is on screen (`showAmount` 70%, or 38% of the screen height for tall blocks), waits up to 0.9 s for its images to load + decode, and everything that becomes ready together (a row / grid) cascades as ONE group in reading order (`groupStagger`). Content already scrolled past (anchor jumps, reload mid-page) just appears with no animation, and at the very bottom of the page whatever is on screen is revealed. On phones/touch the reveal starts ~40% of a screen BEFORE the card scrolls in (so a finger fling never meets empty space), with a tighter cascade and a 0.45 s image wait. The slide / pop / fade springs, the theme `motion` scaling and the blur settings are unchanged. Tune it in `PRESETS` in src/app/motion.js. (src/app/motion.js)
+
+## Console errors, Projects load speed, Tutorial button
+
+- **PageSpeed "Browser errors were logged to the console".** `Permissions-Policy` no longer lists `interest-cohort`, `browsing-topics` and `serial`: Chrome logs an error for each feature it does not recognise. (netlify/lib/headers.js)
+- **PageSpeed "Issues panel".** Contact fields now have `id`, `autocomplete` and an `aria-label` (they only had a placeholder). (src/legacy/contact.js)
+- **Projects / Resources cards appeared late.** The cosmos background re-rendered ~90 stars on every mouse move in every section and painted huge CSS blurs; it now moves through refs with one shared listener (only while on screen), without the blur filters. Card `backdrop-filter` is off on desktop too (as it already was on phones). Reveals start 14% before an element scrolls into view and fade in 0.5 s instead of 0.75 s. (src/legacy/cosmos.js, src/app/motion.js, src/styles/*.css)
+- **Tutorial button** next to Download on every resource card: `tutorial: "https://youtu.be/..."` in config/resources.config.js. No link = visible but disabled; `tutorialButton.hideWhenEmpty: true` hides it instead. YouTube hosts are allowed in code (src/core/links.mjs) so the guarded allowlist.config.js did not change.
+
 ## Performance pass: head order, favicons, image sizes
 
 - **Head order = request order.** `dist/index.html` now requests the stylesheet and the module preloads first, then the tiny theme script, then fonts/images (low priority last), so low-priority files can no longer queue ahead of the app code. (build.mjs)

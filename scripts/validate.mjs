@@ -3,7 +3,7 @@
 // Runs automatically before every build (npm run build), so a bad link, missing file or tampered payment config can never go live.
 import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import crypto from "node:crypto"; import { fileURLToPath } from "node:url";
 import { validateAll, SECTION_TYPES } from "../src/core/validate.mjs";
-import { normalizeSources } from "../src/core/sources.mjs";
+import { normalizeSources, normalizeTutorial } from "../src/core/sources.mjs";
 import { normalizeCheckout, normalizePayments } from "../src/core/checkout.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, "..");
@@ -44,6 +44,7 @@ export function runValidate(root = ROOT, env = process.env) {
     sources.forEach((s) => { if (s.local && !exists(s.href)) add("error", `${r.id}/${s.id}`, `file not found: ${s.href}`);
       if (PLACEHOLDER.test(s.href)) add("error", `${r.id}/${s.id}`, `placeholder address still in place: ${s.href}`); });
     if (r.thumbnail && !/^https?:/i.test(r.thumbnail) && !exists(r.thumbnail)) add("warn", r.id, `thumbnail not found: ${r.thumbnail}`);
+    const tu = normalizeTutorial(r, cfg.allowlist, cfg.tutorialButton); if (tu.issue) add("warn", `${r.id}/tutorial`, tu.issue);   // a bad tutorial link only keeps the button disabled; it never fails the build
   });
 
   // 3. payments + shop

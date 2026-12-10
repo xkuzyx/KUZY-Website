@@ -33,7 +33,10 @@ function securityHeaders({ local = false } = {}) {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), accelerometer=(), gyroscope=(), magnetometer=(), interest-cohort=(), browsing-topics=()',
+    // Only features every current Chrome recognises. 'interest-cohort' (FLoC, retired), 'browsing-topics' and 'serial' make Chrome log
+    // "Error with Permissions-Policy header: Unrecognized feature" / "Origin trial controlled feature not enabled" in the console,
+    // which PageSpeed Insights reports as "Browser errors were logged to the console".
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=()',
     'X-Permitted-Cross-Domain-Policies': 'none',
     'Cross-Origin-Opener-Policy': 'same-origin'
   };

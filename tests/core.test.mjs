@@ -77,3 +77,19 @@ test("chooser settings: order, labels, hidden types, always, per-card overrides"
   const item = { id: "x", downloads: { direct: { file: "./a.zip" }, telegram: { url: "https://t.me/b" }, drive: { url: "https://drive.google.com/d" } } };
   assert.deepEqual(normalizeSources(item, undefined, g).sources.map((x) => [x.type, x.label]), [["drive", "Drive"], ["direct", "Direct download"]]);   // order + labels applied, telegram hidden globally
 });
+
+import { normalizeTutorial } from "../src/core/sources.mjs";
+test("normalizeTutorial: YouTube link -> ready; empty -> hidden; bad host -> hidden + issue", () => {
+  const ok = normalizeTutorial({ tutorial: "https://youtu.be/abc123" }, {}, {});
+  assert.equal(ok.state, "ready"); assert.equal(ok.href, "https://youtu.be/abc123");
+  assert.equal(normalizeTutorial({ tutorial: { url: "https://www.youtube.com/watch?v=abc" } }, {}, {}).state, "ready");
+  assert.equal(normalizeTutorial({}, {}, {}).state, "hidden");
+  assert.equal(normalizeTutorial({ tutorial: "" }, {}, {}).state, "hidden");
+  assert.equal(normalizeTutorial({ tutorial: "" }, {}, { hideWhenEmpty: true }).state, "hidden");
+  assert.equal(normalizeTutorial({ tutorial: { url: "", hideWhenEmpty: false } }, {}, { hideWhenEmpty: true }).state, "hidden");
+  assert.equal(normalizeTutorial({ tutorial: "https://youtu.be/abc" }, {}, { enabled: false }).state, "hidden");
+  const bad = normalizeTutorial({ tutorial: "https://evil.example/x" }, {}, {}); assert.equal(bad.state, "hidden"); assert.ok(bad.issue);
+  assert.equal(normalizeTutorial({ tutorial: "http://youtu.be/abc" }, {}, {}).state, "hidden");          // https only
+  assert.equal(normalizeTutorial({ tutorial: "javascript:alert(1)" }, {}, {}).state, "hidden");
+  assert.equal(normalizeTutorial({ tutorial: "./local.mp4" }, {}, {}).state, "hidden");                  // local paths are not tutorial links
+});
